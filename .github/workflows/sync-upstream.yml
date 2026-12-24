@@ -1,0 +1,39 @@
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.repository == 'yhzhang067/citation-snowball' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Merge upstream and verify the recent citation threshold
+        run: |
+          git fetch --no-tags https://github.com/Andy-LZH/citation-snowball.git main
+          if git merge-base --is-ancestor FETCH_HEAD HEAD; then
+            echo "Upstream is already included."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-ff --no-commit FETCH_HEAD
+          python3 - <<'PY'
+          from argparse import Namespace
+          from scripts.fbsearch import selection_config
+
+          config = selection_config(Namespace())
+          if config["recent_months"] != 12 or config["gates"]["seed.recent"] != (2, 100):
+              raise SystemExit("Expected a 12-month seed gate of 2 citations or 100 stars")
+          PY
+          python3 -m unittest discover -s tests
+          git commit -m "Merge upstream citation-snowball main"
+          git push origin HEAD:main
