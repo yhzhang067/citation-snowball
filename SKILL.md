@@ -30,7 +30,7 @@ weights). Counts are Semantic Scholar's.
 
 | Follow-up | Any age | Published ≤ 12 months ago | 12-24 months | Older |
 |---|---|---|---|---|
-| cites the seed | ≥50 citations, or ★≥1000 | ≥10 citations, or ★≥100 | ≥25 citations, or ★≥250 | (any-age bar only) |
+| cites the seed | ≥50 citations, or ★≥1000 | ≥2 citations, or ★≥100 | ≥25 citations, or ★≥250 | (any-age bar only) |
 | widening: cites a compared work, on topic | - | ≥20 citations, or ★≥150 | ≥40 citations, or ★≥250 | left out (`--gate expand.old=200` reopens) |
 
 B is ranked by a SOTA score: citations per month plus half the stars per month (log scale), a small bonus for the

@@ -127,7 +127,7 @@ class Ranking(unittest.TestCase):
         S = self.s["paperId"]
         self.strong = rec("Strong: no match", cites=300, months=10, cited=[S])
         self.match = rec("Match: uses a DiT", cites=30, months=10, cited=[S])
-        self.too_new = rec("TooNew: a DiT too, but 2 citations", cites=2, months=3, cited=[S])  # fails the gate
+        self.too_new = rec("TooNew: a DiT too, but 1 citation", cites=1, months=3, cited=[S])  # fails the gate
         self.pool = pool([self.strong, self.match, self.too_new])
         self.focus = {self.match["paperId"]: {"abstract": ["DiT"]}, self.too_new["paperId"]: {"method": ["DiT"]}}
 

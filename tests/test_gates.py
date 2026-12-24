@@ -13,17 +13,17 @@ class SeedRouteGate(unittest.TestCase):
         self.assertIsNotNone(gate(rec("Old classic", cites=50, months=60), "seed", cfg(), TODAY))
         self.assertIsNone(gate(rec("Old classic", cites=49, months=60), "seed", cfg(), TODAY))
 
-    def test_recent_bracket_needs_ten_citations(self):
-        self.assertIsNotNone(gate(rec("New", cites=10, months=6), "seed", cfg(), TODAY))
-        self.assertIsNone(gate(rec("New", cites=9, months=6), "seed", cfg(), TODAY))
+    def test_recent_bracket_needs_two_citations(self):
+        self.assertIsNotNone(gate(rec("New", cites=2, months=12), "seed", cfg(), TODAY))
+        self.assertIsNone(gate(rec("New", cites=1, months=12), "seed", cfg(), TODAY))
 
     def test_mid_bracket_needs_twenty_five_citations(self):
         self.assertIsNotNone(gate(rec("Mid", cites=25, months=18), "seed", cfg(), TODAY))
         self.assertIsNone(gate(rec("Mid", cites=24, months=18), "seed", cfg(), TODAY))
 
     def test_stars_need_a_documented_readme(self):
-        good = rec("Starred", cites=2, months=6, stars=100, docs=4)
-        thin = rec("Starred", cites=2, months=6, stars=100, docs=3)
+        good = rec("Starred", cites=1, months=6, stars=100, docs=4)
+        thin = rec("Starred", cites=1, months=6, stars=100, docs=3)
         self.assertIn("★100", gate(good, "seed", cfg(), TODAY))
         self.assertIsNone(gate(thin, "seed", cfg(), TODAY))
 
@@ -119,7 +119,7 @@ class SotaScore(unittest.TestCase):
 
     def test_stars_per_month_count(self):
         plain = rec("Plain", cites=20, months=10)
-        starred = rec("Starred", cites=20, months=10, stars=600, docs=5)
+        starred = rec("Starred", cites=10, months=10, stars=600, docs=5)
         self.assertGreater(fbsearch.sota_score(starred, TODAY, cfg()), fbsearch.sota_score(plain, TODAY, cfg()))
 
     def test_surveys_rank_lower(self):

@@ -304,7 +304,7 @@ A follow-up passes when it falls in an age bracket and has **enough citations, o
 
 | Follow-up | Any age | ≤ `--recent-months` (12) | ≤ `--mid-months` (24) | Older |
 |---|---|---|---|---|
-| cites a seed (`seed.*`) | `seed.any`: ≥50 or ★≥1000 | `seed.recent`: ≥10 or ★≥100 | `seed.mid`: ≥25 or ★≥250 | (only `seed.any`) |
+| cites a seed (`seed.*`) | `seed.any`: ≥50 or ★≥1000 | `seed.recent`: ≥2 or ★≥100 | `seed.mid`: ≥25 or ★≥250 | (only `seed.any`) |
 | widening (`expand.*`) | - | `expand.recent`: ≥20 or ★≥150 | `expand.mid`: ≥40 or ★≥250 | `expand.old`: closed |
 
 - **Age** is months since Semantic Scholar's publication date (July of the year when only the year is known).

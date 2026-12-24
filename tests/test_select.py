@@ -33,7 +33,7 @@ class Sections(unittest.TestCase):
         self.lisa, self.paco, self.tiny, self.sam, self.rel, self.bg = self.core
         S, L, P, H = self.s["paperId"], self.lisa["paperId"], self.paco["paperId"], self.sam["paperId"]
         self.b_new = rec("NewSeg: builds on the seed", cites=30, months=10, cited=[S])
-        self.b_weak = rec("WeakSeg: too new to judge", cites=5, months=3, cited=[S])
+        self.b_weak = rec("WeakSeg: too new to judge", cites=1, months=3, cited=[S])
         self.c_two = rec("TwoCore: part segmentation by reasoning", cites=25, months=8, cited=[L, P], sources=["core-citers"])
         self.c_paco = rec("PacoNet: part segmentation of objects", cites=40, months=8, cited=[P], sources=["core-citers"])
         self.c_generic = rec("InternVL: a generic multimodal LLM", cites=3450, months=20, cited=[L, P], sources=["core-citers"])

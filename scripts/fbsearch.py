@@ -51,7 +51,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 VERSION = "1.4.0"
-REPO = "Andy-LZH/citation-snowball"  # where new releases are published (FBS_UPDATE_REPO=owner/name for a fork)
+REPO = "yhzhang067/citation-snowball"  # where new releases are published (FBS_UPDATE_REPO=owner/name for a fork)
 S2 = "https://api.semanticscholar.org/graph/v1"
 OPENALEX = "https://api.openalex.org"
 UA = "citation-snowball/%s (+https://github.com/%s; python-urllib)" % (VERSION, REPO)
@@ -71,7 +71,7 @@ SURVEY_RE = re.compile(r"\b(survey|review|overview|tutorial|primer)\b", re.I)
 # Override with --gate ROUTE.BRACKET=CITES[,STARS]; "-" closes a bracket or its stars route.
 GATES = {
     "seed.any": (50, 1000),
-    "seed.recent": (10, 100),
+    "seed.recent": (2, 100),
     "seed.mid": (25, 250),
     "expand.recent": (20, 150),
     "expand.mid": (40, 250),

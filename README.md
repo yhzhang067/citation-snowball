@@ -48,7 +48,7 @@ To check your setup, ask your agent to run the skill's `doctor` command.
 **Codex, GitHub Copilot, or Claude Code without the plugin:**
 
 ```sh
-git clone https://github.com/Andy-LZH/citation-snowball ~/.agents/skills/citation-snowball
+git clone https://github.com/yhzhang067/citation-snowball ~/.agents/skills/citation-snowball
 ```
 
 - Codex and Copilot read `~/.agents/skills`.
